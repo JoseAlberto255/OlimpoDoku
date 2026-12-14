@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OlimpoDoku</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Mitr:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header>
+
+        <nav class="esquerda">
+            <a href="selecaoDificuldade.html">Dificuldade</a>
+            <a href="#" data-tela="comoJogar">Como Jogar</a>
+        </nav>
+
+        <h1>OlimpoDoku</h1>
+
+        <nav class="direita">
+            <a href="#" data-tela="estatisticas">Estatísticas</a>
+            <a href="#" data-tela="configuracoes">Configurações</a>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <!-- Tabuleiro gerado por js/gerador.js e montado por js/tabuleiro.js -->
+        <div class="tabuleiro" id="tabuleiro"></div>
+
+        <!-- Painéis laterais, abertos pelos links do cabeçalho (data-tela) -->
+        <div class="telaLateral telaEsquerda" data-painel="comoJogar">
+            <h2>Como Jogar</h2>
+        </div>
+
+        <div class="telaLateral telaDireita" data-painel="estatisticas">
+            <h2>Estatísticas</h2>
+        </div>
+
+        <div class="telaLateral telaDireita" data-painel="configuracoes">
+            <h2>Configurações</h2>
+        </div>
+
+    </main>
+
+    <!-- Aviso mostrado ao concluir uma fase. Quem controla quando aparece é js/jogo.js -->
+    <div class="aviso-fase" id="avisoFase" aria-live="polite">
+        <div class="aviso-fase-caixa">
+            <h2 id="avisoFaseTitulo">Fase concluída!</h2>
+            <p id="avisoFaseTexto"></p>
+        </div>
+    </div>
+
+    <script src="../js/dificuldades.js"></script>
+    <script src="../js/telas.js"></script>
+    <script src="../js/deducoes.js"></script>
+    <script src="../js/gerador.js"></script>
+    <script src="../js/tabuleiro.js"></script>
+    <script src="../js/jogo.js"></script>
+
+</body>
+</html>

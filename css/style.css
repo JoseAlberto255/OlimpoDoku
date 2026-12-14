@@ -1,95 +1,329 @@
-body{
-    margin: 0;
-    background-color: #3E4140;
-    font-family: 'Cinzel', sans-serif;
-    font-weight: 300;
+/* =========================================================
+   OlimpoDoku — estilos
+   Tema padrão = Olimpo (mármore, nuvens rosadas e ouro).
+   Classe .tema-submundo troca as variáveis para o Submundo
+   (obsidiana, brasas e lava).
+   ========================================================= */
+
+
+/* ---------- Variáveis de cor ---------- */
+
+:root {
+    --fundo-1: #f8efe8;
+    --fundo-2: #e8c6b9;
+    --cor-texto: #4a2f1d;
+    --cor-destaque: #9a6a22;
+    --cor-borda: #c9973f;
+    --cor-painel: #fbf4ee;
+    --cor-tabuleiro: #d8bd94;
+    --cor-celula: #fffaf3;
+    --cor-x: #c0392b;
+    --botao-topo: #f6dc96;
+    --botao-base: #cf9d4c;
+    --botao-texto: #3d2612;
+    --botao-sombra: 0 6px 14px rgba(160, 110, 40, 0.35);
 }
 
-main{
+.tema-submundo {
+    --fundo-1: #140c0b;
+    --fundo-2: #4d1812;
+    --cor-texto: #f4e6d6;
+    --cor-destaque: #ffb347;
+    --cor-borda: #ff7a1f;
+    --cor-painel: #1d1210;
+    --cor-tabuleiro: #0f0908;
+    --cor-celula: #2b1d1a;
+    --cor-x: #ff3b1f;
+    --botao-topo: #ff9a4d;
+    --botao-base: #a8261a;
+    --botao-texto: #fff4e6;
+    --botao-sombra: 0 0 18px rgba(255, 110, 30, 0.55);
+}
+
+
+/* ---------- Base ---------- */
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Cinzel', serif;
+    font-weight: 300;
+    color: var(--cor-texto);
+    background: linear-gradient(160deg, var(--fundo-1), var(--fundo-2));
+}
+
+body.tema-olimpo {
+    background-image:
+        linear-gradient(rgba(255, 248, 242, 0.2), rgba(255, 248, 242, 0.2)),
+        url('../imagens/fundo-olimpo.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+body.tema-submundo {
+    background-image:
+        linear-gradient(rgba(10, 4, 4, 0.45), rgba(10, 4, 4, 0.45)),
+        url('../imagens/fundo-submundo.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+
+/* ---------- Cabeçalho ---------- */
+
+header {
+    height: 60px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    color: var(--cor-texto);
+}
+
+header a {
+    color: var(--cor-texto);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+header a:hover {
+    color: var(--cor-destaque);
+}
+
+.esquerda,
+.direita {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+h1 {
+    margin: 0;
+    text-align: center;
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--cor-destaque);
+}
+
+
+/* ---------- Área principal ---------- */
+
+main {
     height: calc(100vh - 60px);
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-header{
-    color: #fafaff;
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
+
+/* ---------- Página de seleção de dificuldade ---------- */
+
+main.dificuldades {
+    flex-wrap: wrap;
+    flex-direction: row;
+    gap: 60px;
 }
 
-header a{
-    color: #fafaff;
-    text-decoration: none;
-}
-
-.esquerda{
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-}
-
-.direita{
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-}
-
-h1{
-    text-align: center;
-    margin: 0;
-}
-
-.dificuldades{
-    flex-direction: column;
-    gap: 30px;
-}
-
-
-.botao-dificuldade{
+.cartao-dificuldade {
     width: 300px;
-    height: 60px;
+    box-sizing: border-box;
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    border: 2px solid var(--cor-borda);
+    border-radius: 24px;
+    background: linear-gradient(160deg, var(--fundo-1), var(--fundo-2));
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+    color: var(--cor-texto);
+    text-align: center;
+}
 
-    background-color: #D8D2C7;
-    color: #000000;
+.cartao-dificuldade h2 {
+    margin: 0;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--cor-destaque);
+}
 
+.cartao-dificuldade p {
+    margin: 0;
+    font-family: 'Mitr', sans-serif;
+    font-size: 15px;
+}
+
+.botao-dificuldade {
+    width: 100%;
+    height: 56px;
+    margin-top: 8px;
     border: none;
     border-radius: 20px;
-
+    background: linear-gradient(180deg, var(--botao-topo), var(--botao-base));
+    color: var(--botao-texto);
+    box-shadow: var(--botao-sombra);
     font-family: 'Mitr', sans-serif;
-    font-weight: 300;
+    font-weight: 500;
     font-size: 18px;
-
     cursor: pointer;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
-    box-sizing: border-box;
+    transition: filter 0.15s ease, transform 0.15s ease;
 }
 
+.botao-dificuldade:hover {
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+}
+
+.botao-dificuldade:active {
+    transform: translateY(0);
+}
+
+
+/* ---------- Tabuleiro ---------- */
+
+.tabuleiro {
+    --tamanho: 9;
+
+    width: 34vw;
+    height: 34vw;
+    box-sizing: border-box;
+    margin: 0 auto;
+
+    border: 3px solid var(--cor-borda);
+    border-radius: 6px;
+    background-color: var(--cor-tabuleiro);
+    /* TODO: opção nas configurações para tabuleiro com ou sem fundo */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+
+    display: grid;
+    grid-template-columns: repeat(var(--tamanho), 1fr);
+    grid-template-rows: repeat(var(--tamanho), 1fr);
+    gap: 3px;
+
+    user-select: none;
+}
+
+/* Casa do tabuleiro. A cor vem da região (classe territorio-*), definida mais abaixo */
+.celula {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 4px;
+    background-color: var(--cor-celula);
+    cursor: pointer;
+    transition: filter 0.12s ease;
+}
+
+.celula:hover {
+    filter: brightness(1.08);
+}
+
+/* Acerto (clique esquerdo numa casa que é pet): bola verde */
+.celula[data-estado="acerto"] {
+    background-image: radial-gradient(circle closest-side, #2ee04a 0 70%, #0d7a22 80% 90%, transparent 94%);
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+}
+
+/* Erro (clique esquerdo numa casa que não é pet): X vermelho */
+/* X branco (clique direito, marcação manual): mesmas barras, em branco */
+/* As barras são desenhadas com pseudo-elementos, sem depender de fonte */
+.celula[data-estado="erro"]::before,
+.celula[data-estado="erro"]::after,
+.celula[data-estado="x"]::before,
+.celula[data-estado="x"]::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 80%;
+    height: 12%;
+    border-radius: 2px;
+    box-shadow: 0 0 2px rgba(0, 0, 0, 0.55);
+}
+
+.celula[data-estado="erro"]::before,
+.celula[data-estado="erro"]::after {
+    background-color: var(--cor-x);
+}
+
+.celula[data-estado="x"]::before,
+.celula[data-estado="x"]::after {
+    background-color: #ffffff;
+}
+
+.celula[data-estado="erro"]::before,
+.celula[data-estado="x"]::before {
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.celula[data-estado="erro"]::after,
+.celula[data-estado="x"]::after {
+    transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+
+/* ---------- Regiões coloridas (um deus ou semideus por cor) ---------- */
+
+/* Deuses (modo Difícil, tabuleiros de 10x10 a 15x15) */
+.territorio-zeus       { background-color: #fafaff; color: #b8962e; } /* Zeus */
+.territorio-hades      { background-color: #b23a2f; color: #ffe9d6; } /* Hades */
+.territorio-poseidon   { background-color: #3b6ea5; color: #eaf6ff; } /* Poseidon */
+.territorio-atena      { background-color: #6d7b8d; color: #f5f0e1; } /* Atena */
+.territorio-ares       { background-color: #7a1f1f; color: #f0d9d9; } /* Ares */
+.territorio-afrodite   { background-color: #e78fa0; color: #5c1f2e; } /* Afrodite */
+.territorio-apolo      { background-color: #e8b93f; color: #3d2b00; } /* Apolo */
+.territorio-artemis    { background-color: #3f6b4f; color: #eaf5ec; } /* Ártemis */
+.territorio-demeter    { background-color: #c9a24b; color: #3a2c0f; } /* Deméter */
+.territorio-hermes     { background-color: #4fa89b; color: #eafffa; } /* Hermes */
+.territorio-hera       { background-color: #6a4c93; color: #f3e9ff; } /* Hera */
+.territorio-dionisio   { background-color: #7b1e3d; color: #f6dfe8; } /* Dionísio */
+.territorio-persefone  { background-color: #a56cc1; color: #eafff0; } /* Perséfone */
+.territorio-hefesto    { background-color: #8a6642; color: #fff0dc; } /* Hefesto */
+.territorio-nix        { background-color: #10162b; color: #cfd8ff; } /* Nix */
+
+/* Semideuses (modo Normal, tabuleiros de 4x4 a 9x9), paleta mais clara do deus pai */
+.territorio-percy      { background-color: #a9c9e8; color: #1b3a5c; } /* Percy Jackson, filho de Poseidon */
+.territorio-annabeth   { background-color: #b9c3cc; color: #33414d; } /* Annabeth, filha de Atena */
+.territorio-talia      { background-color: #f4ecd8; color: #8a6c1d; } /* Talia, filha de Zeus */
+.territorio-luke       { background-color: #b6e2da; color: #1f5c50; } /* Luke, filho de Hermes */
+.territorio-clarisse   { background-color: #e3a6a6; color: #6b1414; } /* Clarisse, filha de Ares */
+.territorio-nico       { background-color: #e8b3a6; color: #7a2c14; } /* Nico, filho de Hades */
+.territorio-leo        { background-color: #ddc19a; color: #5c3d17; } /* Leo, filho de Hefesto */
+.territorio-piper      { background-color: #f4c6dc; color: #7a2a5a; } /* Piper, filha de Afrodite (nova) */
+.territorio-will       { background-color: #f3e27a; color: #5c4a08; } /* Will Solace, filho de Apolo (novo) */
+
+
+/* ---------- Painéis laterais (Como Jogar, Estatísticas, Configurações) ---------- */
+
 .telaLateral {
+    z-index: 10;
     width: 30vw;
     height: 30vw;
-
-    background-color: #D8D2C7;
-
-    border-radius: 20px;
+    box-sizing: border-box;
+    padding: 24px;
 
     display: none;
     justify-content: center;
+    align-items: center;
+
+    color: var(--cor-texto);
+    border: 2px solid var(--cor-borda);
+    border-radius: 20px;
+    background: linear-gradient(160deg, var(--fundo-1), var(--fundo-2));
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
 }
-.telaLateral.aberta{
+
+.telaLateral.aberta {
     display: flex;
 }
 
-.telaLateral h2{
-    color: #000000;
+.telaLateral h2 {
     margin: 0;
+    color: var(--cor-destaque);
 }
-
 
 .telaEsquerda {
     position: absolute;
@@ -105,131 +339,40 @@ h1{
     transform: translateY(-50%);
 }
 
-.tema-olimpo{
-    background-image: linear-gradient(rgba(50,30,10,0.4), rgba(50,30,10,0.4)), url('../imagens/fundo-olimpo.jpg');
-    background-size: cover;
-    background-position: center;
-}
 
-.tema-submundo{
-    background-image: linear-gradient(rgba(20,0,0,0.5), rgba(20,0,0,0.5)), url('../imagens/fundo-submundo.jpg');
-    background-size: cover;
-    background-position: center;
-}
+/* ---------- Aviso de fase concluída ---------- */
 
-.tabuleiro{
-    --tamanho: 9;
-
-    width: 34vw;
-    height: 34vw;
-
-    margin: 0 auto;
-
-    border: 3px solid rgb(24, 28, 68);
-    border-radius: 4px;
-    background-color: rgb(24, 28, 68);
-    
-    /* Colocar nas configs dps a opção de ter fundo ou não
-    background-color: transparent;
-    */
-    display: grid;
-
-    grid-template-columns: repeat(var(--tamanho), 1fr);
-    grid-template-rows: repeat(var(--tamanho), 1fr);
-
-    gap: 3px;
-}
-
-.celula{
-    width: 100%;
-    height: 100%;
-
-
-    border: none;
-    border-radius: 4px;
-
-    padding: 0;
-}
-
-.celula.selecionada{
-    background-color: #41e010;
-}
-
-/*
-
-Células de phelp, comentei pq vou deixar tudo branco pra testar
-
-
-.celula{
-    width: 100%;
-    height: 100%;
-    background-color: #332b2d;
-    border: none;
-    cursor: pointer;
-    padding: 0;
-    box-sizing: border-box;
-
-    display: flex;
-    align-items: center;
+.aviso-fase {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
     justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.35);
+}
 
+.aviso-fase.aberto {
+    display: flex;
+}
+
+.aviso-fase-caixa {
+    padding: 32px 40px;
+    text-align: center;
+    color: var(--cor-texto);
+    border: 2px solid var(--cor-borda);
+    border-radius: 20px;
+    background: linear-gradient(160deg, var(--fundo-1), var(--fundo-2));
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.aviso-fase-caixa h2 {
+    margin: 0 0 12px;
+    color: var(--cor-destaque);
+}
+
+.aviso-fase-caixa p {
+    margin: 0;
     font-family: 'Mitr', sans-serif;
-    font-weight: 700;
-    font-size: 1.5vw;
-    color: #fafaff;
+    font-size: 16px;
 }
-
-.celula::after{
-    content: attr(data-simbolo);
-}
-
-*/
-
-/* Deuses (modo Difícil) */
-.territorio-zeus{ background-color: #fafaff; color: #b8962e; }
-.territorio-hades{ background-color: #b23a2f; color: #ffe9d6; }
-.territorio-poseidon{ background-color: #3b6ea5; color: #eaf6ff; }
-.territorio-atena{ background-color: #6d7b8d; color: #f5f0e1; }
-.territorio-ares{ background-color: #7a1f1f; color: #f0d9d9; }
-.territorio-afrodite{ background-color: #e78fa0; color: #5c1f2e; }
-.territorio-apolo{ background-color: #e8b93f; color: #3d2b00; }
-.territorio-artemis{ background-color: #3f6b4f; color: #eaf5ec; }
-.territorio-demeter{ background-color: #c9a24b; color: #3a2c0f; }
-.territorio-hermes{ background-color: #4fa89b; color: #eafffa; }
-.territorio-hera{ background-color: #6a4c93; color: #f3e9ff; }
-.territorio-dionisio{ background-color: #7b1e3d; color: #f6dfe8; }
-.territorio-persefone{ background-color: #a56cc1; color: #eafff0; }
-.territorio-hefesto{ background-color: #8a6642; color: #fff0dc; }
-.territorio-nix{ background-color: #10162b; color: #cfd8ff; }
-
-/* Semideuses (modo Normal) — paleta mais clara do deus pai OBS: adicionar mais 2 semideuses para ir até 9x9*/
-.territorio-percy{ background-color: #a9c9e8; color: #1b3a5c; }
-.territorio-annabeth{ background-color: #b9c3cc; color: #33414d; }
-.territorio-talia{ background-color: #f4ecd8; color: #8a6c1d; }
-.territorio-luke{ background-color: #b6e2da; color: #1f5c50; }
-.territorio-clarisse{ background-color: #e3a6a6; color: #6b1414; }
-.territorio-nico{ background-color: #e8b3a6; color: #7a2c14; }
-.territorio-leo{ background-color: #ddc19a; color: #5c3d17; }
-
-/*
- * PRA TU TESTAR SE QUISER ZÉ ABERTO    
- * Tabela de territórios — símbolo é sempre o do deus, semideus só muda a cor (paleta mais clara)
- *
- * Deus       | Símbolo | Semideus que reaproveita
- * -----------|---------|--------------------------
- * Zeus       |   ⚡    | Talia
- * Poseidon   |   Ψ     | Percy
- * Hades      |   ⚱     | Nico
- * Atena      |   ⛨     | Annabeth
- * Ares       |   ⚔     | Clarisse
- * Afrodite   |   ♡     | —
- * Apolo      |   ♪     | —
- * Ártemis    |   ☽     | —
- * Deméter    |   ☘     | —
- * Hermes     |   ⚕     | Luke
- * Hera       |   ♛     | —
- * Dionísio   |   ♣     | —
- * Perséfone  |   ❀     | —
- * Hefesto    |   ⚒     | Leo
- * Nix        |   ★     | —
- */

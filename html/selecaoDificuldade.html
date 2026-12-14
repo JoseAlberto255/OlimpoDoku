@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OlimpoDoku</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Mitr:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header>
+
+        <nav class="esquerda">
+            <a href="selecaoDificuldade.html">Dificuldade</a>
+            <a href="#" data-tela="comoJogar">Como Jogar</a>
+        </nav>
+
+        <h1>OlimpoDoku</h1>
+
+        <nav class="direita">
+            <a href="#" data-tela="estatisticas">Estatísticas</a>
+            <a href="#" data-tela="configuracoes">Configurações</a>
+        </nav>
+
+    </header>
+
+    <main class="dificuldades">
+
+        <!-- O tema de cada cartão é aplicado por js/selecao.js -->
+        <section class="cartao-dificuldade" data-dificuldade="normal">
+            <h2>Normal</h2>
+            <p>Tabuleiros de 4x4 até 9x9.</p>
+            <p>O tamanho é sorteado a cada fase.</p>
+            <button class="botao-dificuldade" type="button">Jogar</button>
+        </section>
+
+        <section class="cartao-dificuldade" data-dificuldade="dificil">
+            <h2>Difícil</h2>
+            <p>Tabuleiros de 10x10 até 15x15.</p>
+            <p>O tamanho é sorteado a cada fase.</p>
+            <button class="botao-dificuldade" type="button">Jogar</button>
+        </section>
+
+        <!-- Painéis laterais, abertos pelos links do cabeçalho (data-tela) -->
+        <div class="telaLateral telaEsquerda" data-painel="comoJogar">
+            <h2>Como Jogar</h2>
+        </div>
+
+        <div class="telaLateral telaDireita" data-painel="estatisticas">
+            <h2>Estatísticas</h2>
+        </div>
+
+        <div class="telaLateral telaDireita" data-painel="configuracoes">
+            <h2>Configurações</h2>
+        </div>
+
+    </main>
+
+    <script src="../js/dificuldades.js"></script>
+    <script src="../js/telas.js"></script>
+    <script src="../js/selecao.js"></script>
+
+</body>
+
+</html>
