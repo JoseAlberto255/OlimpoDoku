@@ -1,4 +1,4 @@
-<img width="795" height="590" alt="image" src="https://github.com/user-attachments/assets/48f8ad4e-80f5-420a-b317-4e4985133e47" /># OlimpoDoku
+OlimpoDoku
 
 Jogo de lógica no navegador, com tema de mitologia grega. O jogador procura **deuses e semideuses** escondidos no tabuleiro, usando apenas dedução. Nenhuma fase exige chute.
 
